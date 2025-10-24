@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Pour Lady</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            color: white;
+            font-family: "Georgia", serif;
+            text-align: center;
+            overflow: hidden;
+            background: url('https://i.imgur.com/mSg8JrV.jpg') no-repeat center center/cover;
+        }
+
+        /* Romantik yağmur efekti */
+        .rain {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            background-image: url('https://i.imgur.com/6Z8pQFx.png');
+            animation: rain 0.5s linear infinite;
+            opacity: 0.4;
+        }
+
+        @keyframes rain {
+            from {background-position: 0 0;}
+            to {background-position: 0 100%;}
+        }
+
+        .container {
+            position: relative;
+            top: 30%;
+            transform: translateY(-20%);
+            max-width: 800px;
+            margin: auto;
+            backdrop-filter: blur(3px);
+            padding: 20px;
+        }
+
+        h1 {
+            font-size: 2.5em;
+            text-shadow: 2px 2px 8px black;
+        }
+
+        p {
+            font-size: 1.3em;
+            text-shadow: 1px 1px 5px black;
+        }
+
+        /* Müzik butonu */
+        .music-btn {
+            margin-top: 15px;
+            padding: 12px 25px;
+            font-size: 1em;
+            border: none;
+            background-color: rgba(255, 255, 255, 0.2);
+            color: white;
+            cursor: pointer;
+            border-radius: 25px;
+            transition: 0.3s;
+        }
+
+        .music-btn:hover {
+            background-color: rgba(255, 255, 255, 0.4);
+        }
+
+        /* Kalp animasyonu */
+        .heart {
+            font-size: 2em;
+            animation: pulse 1s infinite;
+        }
+        @keyframes pulse {
+            0% {transform: scale(1);}
+            50% {transform: scale(1.3);}
+            100% {transform: scale(1);}
+        }
+
+        /* Kapanış yazısı */
+        .signature {
+            position: fixed;
+            bottom: 10px;
+            width: 100%;
+            text-align: center;
+            font-size: 0.9em;
+            opacity: 0;
+            animation: fadeIn 4s ease-in forwards 3s;
+        }
+
+        @keyframes fadeIn {
+            to {opacity: 1;}
+        }
+    </style>
+</head>
+<body>
+    <div class="rain"></div>
+
+    <div class="container">
+        <h1>Pour toi, Lady</h1>
+        <p id="date"></p>
+
+        <p>Depuis le premier jour, ton sourire est devenu mon soleil. Ce site cache un petit secret : 
+        <em>“tu es mon éternité”</em> — personne d'autre ne le saura, sauf toi et moi.</p>
+
+        <p>Et chaque battement de mon cœur murmure doucement ton nom... Lady, tes yeux sont des étoiles qui guident mes nuits, et ta présence est mon plus beau destin.</p>
+
+        <p class="heart">❤️</p>
+
+        <button class="music-btn" onclick="playMusic()">🎵 Tıkla</button>
+        <audio id="music" src="https://cdn.pixabay.com/download/audio/2023/03/18/audio_b0f1183d7e.mp3?filename=slow-jazz-14054.mp3"></audio>
+    </div>
+
+    <div class="signature">By Candemir</div>
+
+    <script>
+        // Bugünün tarihini ekle
+        const today = new Date();
+        document.getElementById("date").innerText = "Aujourd'hui : " + today.toLocaleDateString('fr-FR');
+
+        function playMusic() {
+            const music = document.getElementById('music');
+            music.play();
+        }
+    </script>
+</body>
+</html>
